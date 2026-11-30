@@ -495,26 +495,95 @@ int main(void) {
         // Narrowing (Unsigned -> Signed)
         unsigned int ui_val4 = 255U;
         if ((signed char)ui_val4 != -1) return 317;
-        
+
+#ifdef DO_LONG_TESTS
+        // Signed to Unsigned (same size boundaries)
+        long l_val = -5L;
+        if ((unsigned long)l_val != ULONG_MAX - 4) return 318;
+
+        // Unsigned to Signed (same size boundaries)
+        unsigned long ul_val = ULONG_MAX;
+        if ((long)ul_val != -1L) return 319;
+
+        // Widening (Signed -> Signed)
+        char c_val2 = -100;
+        if ((long)c_val2 != -100L) return 320;
+
+        // Widening (Unsigned -> Unsigned)
+        unsigned char uc_val2 = 250;
+        if ((unsigned long)uc_val2 != 250UL) return 321;
+
+        // Widening (Signed int -> Signed long)
+        int i_val5 = -2147483647;
+        if ((long)i_val5 != -2147483647L) return 322;
+
+        // Widening (Unsigned int -> Unsigned long)
+        unsigned int ui_val5 = UINT_MAX;
+        if ((unsigned long)ui_val5 != (unsigned long)UINT_MAX) return 323;
+
+        // Widening with Sign Extension (Signed -> larger Signed)
+        int i_val6 = -1;
+        if ((long)i_val6 != -1L) return 324;
+
+        // Widening (Unsigned -> larger Signed)
+        unsigned int ui_val6 = 2147483648U;
+        if ((long)ui_val6 != 2147483648L) return 325;
+
+        // Narrowing (Signed long -> Signed int)
+        long l_val2 = 32768L;
+        if ((int)l_val2 != 32768) return 326;
+
+        // Narrowing (Unsigned long -> Unsigned int)
+        unsigned long ul_val2 = 65540UL;
+        if ((unsigned int)ul_val2 != 65540U) return 327;
+
+        // Narrowing (Signed long -> Unsigned int)
+        long l_val3 = -1L;
+        if ((unsigned int)l_val3 != UINT_MAX) return 328;
+
+        // Narrowing (Unsigned long -> Signed int)
+        unsigned long ul_val3 = 255UL;
+        if ((signed char)ul_val3 != -1) return 329;
+
+        // Long boundary values
+        long l_val4 = LONG_MAX;
+        if (l_val4 != LONG_MAX) return 330;
+
+        long l_val5 = LONG_MIN;
+        if (l_val5 != LONG_MIN) return 331;
+
+        // Unsigned long boundary values
+        unsigned long ul_val4 = ULONG_MAX;
+        if (ul_val4 != ULONG_MAX) return 332;
+
+        // Signed long -> Unsigned long -> Signed long
+        long l_val6 = -12345L;
+        if ((long)(unsigned long)l_val6 != -12345L) return 333;
+
+        // Unsigned long -> Signed long -> Unsigned long
+        unsigned long ul_val5 = ULONG_MAX;
+        if ((unsigned long)(long)ul_val5 != ULONG_MAX) return 334;
+#endif
+
 #ifdef DO_LONGLONG_TESTS
         unsigned long long ull_val = 0xFFFFFFFFFFFFFFFFULL;
-        if ((unsigned int)ull_val != UINT_MAX) return 318;
+        if ((unsigned int)ull_val != UINT_MAX) return 335;
 #endif
 
         unsigned int a = 0x0F0F0F0F;
         unsigned int b = 0x33333333;
 
-        if ((a & b) != 0x03030303) return 319;
-        if ((a | b) != 0x3F3F3F3F) return 320;
-        if ((a ^ b) != 0x3C3C3C3C) return 321;
-        if (~a != 0xF0F0F0F0) return 322;
+        if ((a & b) != 0x03030303) return 336;
+        if ((a | b) != 0x3F3F3F3F) return 337;
+        if ((a ^ b) != 0x3C3C3C3C) return 338;
+        if (~a != 0xF0F0F0F0) return 339;
 
         unsigned int shift_val = 0x000000FF;
-        if ((shift_val << 8) != 0x0000FF00) return 323;
-        if ((shift_val >> 4) != 0x0000000F) return 324;
+        if ((shift_val << 8) != 0x0000FF00) return 340;
+        if ((shift_val >> 4) != 0x0000000F) return 341;
 
         int signed_val = -128; // 0xFFFFFF80
-        if ((signed_val >> 1) != -64) return 325; // Arithmetic shift right
+        if ((signed_val >> 1) != -64) return 342; // Arithmetic shift right
     }
 
     return 0; // Success, everything behaved correctly according to C99!
