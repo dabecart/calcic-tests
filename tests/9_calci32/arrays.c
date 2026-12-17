@@ -1,4 +1,4 @@
-// #define TEST_LONG
+#define TEST_LONG
 // #define TEST_LONG_LONG
 
 // --- Structures, Unions, and Typedefs ---
@@ -23,11 +23,11 @@ union ArrayOverlay {
     struct FixedArray flex;
 };
 
-// struct BitFieldLayout {
-//     unsigned int a : 3;
-//     unsigned int b : 5;
-//     unsigned int c : 24;
-// };
+struct BitFieldLayout {
+    unsigned int a : 3;
+    unsigned int b : 5;
+    unsigned int c : 24;
+};
 
 union ArrayUnion { 
     int i; 
@@ -91,10 +91,10 @@ int main(void) {
     if (sum != 21) return 4;
 
     // 5-7: C99 Designated Initializers
-    // int desig[6] = { [1] = 10, [5] = 50, [3] = 30 };
-    // if (desig[0] != 0) return 5;
-    // if (desig[1] != 10) return 6;
-    // if (desig[5] != 50) return 7;
+    int desig[6] = { [1] = 10, [5] = 50, [3] = 30 };
+    if (desig[0] != 0) return 5;
+    if (desig[1] != 10) return 6;
+    if (desig[5] != 50) return 7;
 
     // 8-9: Array Decay and Pointer Arithmetic
     int *p1 = arr1;
@@ -163,11 +163,11 @@ int main(void) {
     if (fs.op(fs.arr[0], fs.arr[1]) != 40) return 30;
 
     // 31-32: C99 Compound Literals
-    // int *c_arr = (int[3]){ 100, 200, 300 };
-    // if (c_arr[2] != 300) return 31;
+    int *c_arr = (int[3]){ 100, 200, 300 };
+    if (c_arr[2] != 300) return 31;
 
-    // struct StructArray *c_struct = &(struct StructArray){ 7, {8, 9, 10} };
-    // if (c_struct->b[0] != 8) return 32;
+    struct StructArray *c_struct = &(struct StructArray){ 7, {8, 9, 10} };
+    if (c_struct->b[0] != 8) return 32;
 
     // 33-34: 3D Arrays and Pointer Math Equivalency
     int mat3d[2][2][2] = {
@@ -196,8 +196,8 @@ int main(void) {
     if (bc_sum != 82) return 37;
 
     // 38: Struct Overlay
-    // union ArrayOverlay fu = { .fixed = { 4, {10, 20, 30, 40} } };
-    // if (fu.flex.data[3] != 40) return 38;
+    union ArrayOverlay fu = { .fixed = { 4, {10, 20, 30, 40} } };
+    if (fu.flex.data[3] != 40) return 38;
 
     // 39-40: String Literals and Char Arrays
     char str[5] = "test";
@@ -213,8 +213,8 @@ int main(void) {
     // 42-43: Volatile and Const Attributes
     volatile int v_arr[2] = {77, 88};
     if (v_arr[1] != 88) return 42;
-    const int c_arr[2] = {99, 111};
-    if (c_arr[0] != 99) return 43;
+    const int c_arr_2[2] = {99, 111};
+    if (c_arr_2[0] != 99) return 43;
 
     // 44: C99 Restrict Pointers
     // int r_src[3] = {1, 2, 3};
@@ -225,9 +225,9 @@ int main(void) {
     // if (r2[1] != 2) return 44;
 
     // 45-46: Bitfield Layouts in Structs
-    // struct BitFieldLayout bf = { 5, 12, 0xFF00FF };
-    // if (bf.a != 5) return 45;
-    // if (bf.c != 0xFF00FF) return 46;
+    struct BitFieldLayout bf = { 5, 12, 0xFF00FF };
+    if (bf.a != 5) return 45;
+    if (bf.c != 0xFF00FF) return 46;
 
     // 47-48: Pointer Subtraction and Comparison
     if (&ptr_arr[4] - &ptr_arr[1] != 3) return 47;
