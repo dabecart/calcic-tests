@@ -36,6 +36,7 @@ def executeProgram(vhdlDirectory: str, info: TestInfo) -> bool:
                '-t', '1ps',
                '-voptargs=+acc',
                f'-gRAM_FILE_PATH={info.binaryPath}', # Code definitions.
+               f'-gBOOT_FROM=RAM', # Launch from RAM.
                'work.cpu_test',
                '-do', os.path.abspath(linkerRoute)
             ]
