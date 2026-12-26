@@ -12,29 +12,29 @@ main:
     mov $0x0000bebe, %r0
     sto %r0, data+4
 
-    mov data, %op1
-    mov $0xcafe0000, %op2
-    sub
+    mov data, %r0
+    mov $0xcafe0000, %r1
+    sub %r0, %r1
     bne error
 
-    mov data+1, %op1
-    mov $0xbecafe00, %op2
-    sub
+    mov data+1, %r0
+    mov $0xbecafe00, %r1
+    sub %r0, %r1
     bne error
 
-    mov data+2, %op1
-    mov $0xbebecafe, %op2
-    sub
+    mov data+2, %r0
+    mov $0xbebecafe, %r1
+    sub %r0, %r1
     bne error
 
-    mov data+3, %op1
-    mov $0x00bebeca, %op2
-    sub
+    mov data+3, %r0
+    mov $0x00bebeca, %r1
+    sub %r0, %r1
     bne error
 
-    mov data+4, %op1
-    mov $0x0000bebe, %op2
-    sub
+    mov data+4, %r0
+    mov $0x0000bebe, %r1
+    sub %r0, %r1
     bne error
 
     # Test writing to unaligned memory.
@@ -47,9 +47,9 @@ main:
     mov $0x13, %r0
     sto8 %r0, data
 
-    mov data, %op1
-    mov $0xb16b0b13, %op2
-    sub
+    mov data, %r0
+    mov $0xb16b0b13, %r1
+    sub %r0, %r1
     bne error
 
     clr %r0

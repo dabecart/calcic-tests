@@ -16,24 +16,24 @@ main:
     sto %r0, 0x00060000
 
 
-    mov 0x00000000, %op1
-    mov $0xbebecafe, %op2
-    sub
+    mov 0x00000000, %r0
+    mov $0xbebecafe, %r1
+    sub %r0, %r1
     bne failure
 
-    mov 0x00020000, %op1
-    mov $0xdeadbeef, %op2
-    sub
+    mov 0x00020000, %r0
+    mov $0xdeadbeef, %r1
+    sub %r0, %r1
     bne failure
 
-    mov 0x00040000, %op1
-    mov $0x8badf00d, %op2
-    sub
+    mov 0x00040000, %r0
+    mov $0x8badf00d, %r1
+    sub %r0, %r1
     bne failure
 
-    mov 0x00060000, %op1
-    mov $0xb16b00b5, %op2
-    sub
+    mov 0x00060000, %r0
+    mov $0xb16b00b5, %r1
+    sub %r0, %r1
     bne failure
 
     clr %r0
